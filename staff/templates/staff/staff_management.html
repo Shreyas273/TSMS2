@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            background: #333;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-nav .btn {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .top-nav .btn:hover {
+            background: #45a049;
+        }
+
+        .logout-btn {
+            background: #dc3545 !important;
+        }
+
+        .logout-btn:hover {
+            background: #c82333 !important;
+        }
+
+        /* Navigation Menu */
+        .navbar {
+            background: #4CAF50;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #45a049;
+            border-radius: 5px;
+        }
+
+        /* Page Content */
+        .content {
+            text-align: center;
+            padding: 50px;
+        }
+
+        h2 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation (Dashboard & Logout Buttons) -->
+    {% comment %} <div class="top-nav">
+        <a href="dashboard.html" class="btn">Dashboard</a>
+        <a href="logout.html" class="btn logout-btn">Logout</a>
+    </div> {% endcomment %}
+
+    <!-- Navigation Menu -->
+    <div class="navbar">
+        <a href="{% url 'add_staff' %}">Add Staff</a>
+        <a href="{% url 'view_staff' %}">View/Edit Staff</a>
+        <a href="add_designation.html">Add Designation</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <h2>Welcome to Staff Management</h2>
+        <p>Select an option from the menu above.</p>
+    </div>
+
+</body>
+</html>
+{% endblock %}
+

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Vertical Menu -->
+<div class="vertical-menu">
+    <h2>TSMS2</h2>
+    <a href="#" class="active">Home</a>
+    <a href="{% url 'add_order' %}">Add Order</a>
+    <a href="{% url 'view_orders' %}">View/Edit Orders</a>
+    <a href="{% url 'add_customer' %}">Add Customer</a>
+    <a href="{% url 'view_customers' %}">View/Edit Customer</a>
+    <a href="{% url 'staff_management' %}">Staff Management</a>
+    <a href="#">send mail</a>
+    <a href="#">Expense Management</a>
+    <a href="#">Measurement Setting</a>
+    <a href="#">General Settings</a>
+</div>
+
+<!-- Page Content -->
+<div class="content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Dashboard</h3>
+                    </div>
+                    <div class="card-body">
+                        <h4>Welcome, {{ user.username }}!</h4>
+                        <p>You are now logged in.</p>
+                        
+                        <div class="mt-3">
+                            <h5>User Information:</h5>
+                            <ul>
+                                <li><strong>Username:</strong> {{ user.username }}</li>
+                                <li><strong>Email:</strong> {{ user.email }}</li>
+                                {% if user.userprofile.phone_number %}
+                                    <li><strong>Phone:</strong> {{ user.userprofile.phone_number }}</li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Vertical Menu Styles */
+    .vertical-menu {
+        width: 200px;
+        background-color: #333;
+        height: 100vh;
+        position: fixed;
+        left: 0;
+        top: 0;
+        overflow-y: auto;
+    }
+    
+    .vertical-menu h2 {
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+        border-bottom: 1px solid #444;
+    }
+    
+    .vertical-menu a {
+        display: block;
+        color: white;
+        padding: 12px 16px;
+        text-decoration: none;
+        border-bottom: 1px solid #444;
+    }
+    
+    .vertical-menu a:hover {
+        background-color: #555;
+    }
+    
+    .vertical-menu a.active {
+        background-color: #4CAF50;
+    }
+    
+    /* Content Styles */
+    .content {
+        margin-left: 200px;
+        padding: 20px;
+    }
+</style>
+{% endblock %}

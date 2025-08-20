@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>View Orders</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Paid</th>
+            <th>Completed</th>
+            <th>Order Date</th>
+            <th>Collected Date</th>
+            <th>Action</th> <!-- Added Action Column -->
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.customer.full_name }}</td>
+            <td>{{ order.amount }}</td>
+            <td>{{ order.paid }}</td>
+            <td>{% if order.completed %} ✅ {% else %} ❌ {% endif %}</td>
+            <td>{{ order.date_received }}</td>
+            <td>{{ order.date_collected|default:"Not Collected" }}</td>
+            <td>
+                <a href="{% url 'edit_order' order.id %}" class="edit-btn">Edit</a> <!-- Edit Button -->
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8">No orders found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    /* Edit Button Styles */
+    .edit-btn {
+        background-color: #008CBA;
+        color: white;
+        padding: 5px 10px;
+        text-decoration: none;
+        border-radius: 4px;
+    }
+
+    .edit-btn:hover {
+        background-color: #005f75;
+    }
+</style>
+
+{% endblock %}

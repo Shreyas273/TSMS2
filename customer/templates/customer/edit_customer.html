@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Edit Customer Details</h2>
+
+<div class="form-container">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-save">Save Changes</button>
+        <a href="{% url 'view_customers' %}" class="btn btn-cancel">Cancel</a>
+    </form>
+</div>
+
+<style>
+    /* Form Container */
+    .form-container {
+        width: 50%;
+        margin: 20px auto;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Input Fields */
+    input, textarea, select {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-block;
+        padding: 10px 15px;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    .btn-save {
+        background: #28a745;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-cancel {
+        background: #dc3545;
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn:hover {
+        opacity: 0.8;
+    }
+</style>
+
+{% endblock %}
