@@ -1,0 +1,91 @@
+
+<div class="container">
+    <h2>Add Staff Member</h2>
+
+    <form method="post" class="staff-form">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn-submit">Add Staff</button>
+    </form>
+
+    <a href="{% url 'staff_management' %}" class="btn-back">Back to Staff Management</a>
+</div>
+
+<style>
+    /* Container styling */
+    .container {
+        width: 40%;
+        margin: 50px auto;
+        padding: 30px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        text-align: center;
+    }
+
+    h2 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    /* Form Styling */
+    .staff-form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group {
+        width: 100%;
+        text-align: left;
+    }
+
+    .staff-form input, 
+    .staff-form select, 
+    .staff-form textarea {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    /* Buttons */
+    .btn-submit {
+        background: #28a745;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+        width: 100%;
+        transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+        background: #218838;
+    }
+
+    .btn-back {
+        display: inline-block;
+        margin-top: 15px;
+        color: white;
+        background: #007BFF;
+        padding: 10px 15px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .btn-back:hover {
+        background: #0056b3;
+    }
+</style>
+
+

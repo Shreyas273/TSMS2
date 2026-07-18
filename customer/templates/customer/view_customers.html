@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>View/Edit Customers</h2>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>  
+                <th>City</th>
+                <th>Phone Number</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for customer in customers %}
+            <tr>
+                <td>{{ customer.id }}</td>
+                <td>
+                    <a href="{% url 'edit_customer' customer.id %}" class="customer-link">
+                        {{ customer.full_name }}
+                    </a>
+                </td>  
+                <td>{{ customer.city }}</td>
+                <td>{{ customer.phone_number }}</td>
+                <td>
+                    <a href="#" class="btn btn-order">New Order</a>
+                    <a href="{% url 'edit_measurement' customer.id %}" class="btn btn-edit">Edit Measurement</a>
+                    <a href="#" class="btn btn-email">Email</a>
+                    <a href="{% url 'delete_customer' customer.id %}" class="btn btn-delete" 
+                       onclick="return confirm('Are you sure you want to delete {{ customer.full_name }}?');">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No customers found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+    /* Table Styling */
+    .table-container {
+        width: 90%;
+        margin: 20px auto;
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background: #4CAF50;
+        color: white;
+        text-transform: uppercase;
+    }
+
+    tr:nth-child(even) {
+        background: #f2f2f2;
+    }
+
+    tr:hover {
+        background: #ddd;
+    }
+
+    /* Clickable Customer Name */
+    .customer-link {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .customer-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Button styles */
+    .btn {
+        padding: 6px 10px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 14px;
+        margin: 2px;
+        display: inline-block;
+    }
+
+    .btn-order {
+        background: #28a745;
+        color: white;
+    }
+
+    .btn-edit {
+        background: #ffc107;
+        color: black;
+    }
+
+    .btn-email {
+        background: #007bff;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn:hover {
+        opacity: 0.8;
+    }
+</style>
+
+{% endblock %}

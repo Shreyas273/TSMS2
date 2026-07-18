@@ -1,0 +1,130 @@
+
+
+
+<div class="container">
+    <h2>View/Edit Staff</h2>
+
+    <table class="staff-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Staff Type</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for staff in staff_members %}
+            <tr>
+                <td>{{ staff.id }}</td>
+                <td>{{ staff.name }}</td>
+                <td>{{ staff.staff_type }}</td>
+                <td>
+                    <a href="{% url 'edit_staff' staff.id %}" class="btn-edit">Edit/view</a>
+                    <a href="{% url 'delete_staff' staff.id %}" class="btn-delete"
+                        onclick="return confirm('Are you sure you want to delete this staff member?');">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'staff_management' %}" class="btn-back">Back to Staff Management</a>
+</div>
+
+<style>
+    /* Container styling */
+    .container {
+        width: 80%;
+        margin: 40px auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        text-align: center;
+    }
+
+    h2 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    /* Table Styling */
+    .staff-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-size: 16px;
+    }
+
+    .staff-table th, 
+    .staff-table td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: center;
+    }
+
+    .staff-table th {
+        background: #4CAF50;
+        color: white;
+    }
+
+    .staff-table tr:nth-child(even) {
+        background: #f2f2f2;
+    }
+
+    .staff-table tr:hover {
+        background: #ddd;
+    }
+
+    /* Buttons */
+    .btn-edit {
+        background: #ffc107;
+        color: black;
+        padding: 8px 12px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 14px;
+        margin-right: 5px;
+        display: inline-block;
+    }
+
+    .btn-edit:hover {
+        background: #e0a800;
+    }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+        padding: 8px 12px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 14px;
+        display: inline-block;
+    }
+
+    .btn-delete:hover {
+        background: #c82333;
+    }
+
+    .btn-back {
+        display: inline-block;
+        margin-top: 15px;
+        color: white;
+        background: #007BFF;
+        padding: 10px 15px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .btn-back:hover {
+        background: #0056b3;
+    }
+</style>
+
+
